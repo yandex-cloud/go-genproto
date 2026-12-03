@@ -8,6 +8,7 @@ package baremetal
 
 import (
 	context "context"
+	access "github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	operation "github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
@@ -20,12 +21,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VrfService_GetVrf_FullMethodName            = "/yandex.cloud.baremetal.v2.VrfService/GetVrf"
-	VrfService_ListVrfs_FullMethodName          = "/yandex.cloud.baremetal.v2.VrfService/ListVrfs"
-	VrfService_CreateVrf_FullMethodName         = "/yandex.cloud.baremetal.v2.VrfService/CreateVrf"
-	VrfService_UpdateVrf_FullMethodName         = "/yandex.cloud.baremetal.v2.VrfService/UpdateVrf"
-	VrfService_DeleteVrf_FullMethodName         = "/yandex.cloud.baremetal.v2.VrfService/DeleteVrf"
-	VrfService_ListVrfOperations_FullMethodName = "/yandex.cloud.baremetal.v2.VrfService/ListVrfOperations"
+	VrfService_GetVrf_FullMethodName               = "/yandex.cloud.baremetal.v2.VrfService/GetVrf"
+	VrfService_ListVrfs_FullMethodName             = "/yandex.cloud.baremetal.v2.VrfService/ListVrfs"
+	VrfService_CreateVrf_FullMethodName            = "/yandex.cloud.baremetal.v2.VrfService/CreateVrf"
+	VrfService_UpdateVrf_FullMethodName            = "/yandex.cloud.baremetal.v2.VrfService/UpdateVrf"
+	VrfService_DeleteVrf_FullMethodName            = "/yandex.cloud.baremetal.v2.VrfService/DeleteVrf"
+	VrfService_ListVrfOperations_FullMethodName    = "/yandex.cloud.baremetal.v2.VrfService/ListVrfOperations"
+	VrfService_ListAccessBindings_FullMethodName   = "/yandex.cloud.baremetal.v2.VrfService/ListAccessBindings"
+	VrfService_SetAccessBindings_FullMethodName    = "/yandex.cloud.baremetal.v2.VrfService/SetAccessBindings"
+	VrfService_UpdateAccessBindings_FullMethodName = "/yandex.cloud.baremetal.v2.VrfService/UpdateAccessBindings"
 )
 
 // VrfServiceClient is the client API for VrfService service.
@@ -59,6 +63,13 @@ type VrfServiceClient interface {
 	// Lists operations for the specified vrf.
 	// (-- api-linter: yc::1702::method-no-resource=disabled --)
 	ListVrfOperations(ctx context.Context, in *ListVrfOperationsRequest, opts ...grpc.CallOption) (*ListVrfOperationsResponse, error)
+	// Lists access bindings for the specified VRF.
+	ListAccessBindings(ctx context.Context, in *access.ListAccessBindingsRequest, opts ...grpc.CallOption) (*access.ListAccessBindingsResponse, error)
+	// Sets access bindings for the specified VRF.
+	SetAccessBindings(ctx context.Context, in *access.SetAccessBindingsRequest, opts ...grpc.CallOption) (*operation.Operation, error)
+	// Updates access bindings for the specified VRF.
+	// (-- api-linter: yc::1705::http-method-mapping=disabled --)
+	UpdateAccessBindings(ctx context.Context, in *access.UpdateAccessBindingsRequest, opts ...grpc.CallOption) (*operation.Operation, error)
 }
 
 type vrfServiceClient struct {
@@ -129,6 +140,36 @@ func (c *vrfServiceClient) ListVrfOperations(ctx context.Context, in *ListVrfOpe
 	return out, nil
 }
 
+func (c *vrfServiceClient) ListAccessBindings(ctx context.Context, in *access.ListAccessBindingsRequest, opts ...grpc.CallOption) (*access.ListAccessBindingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(access.ListAccessBindingsResponse)
+	err := c.cc.Invoke(ctx, VrfService_ListAccessBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vrfServiceClient) SetAccessBindings(ctx context.Context, in *access.SetAccessBindingsRequest, opts ...grpc.CallOption) (*operation.Operation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(operation.Operation)
+	err := c.cc.Invoke(ctx, VrfService_SetAccessBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vrfServiceClient) UpdateAccessBindings(ctx context.Context, in *access.UpdateAccessBindingsRequest, opts ...grpc.CallOption) (*operation.Operation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(operation.Operation)
+	err := c.cc.Invoke(ctx, VrfService_UpdateAccessBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // VrfServiceServer is the server API for VrfService service.
 // All implementations should embed UnimplementedVrfServiceServer
 // for forward compatibility.
@@ -160,6 +201,13 @@ type VrfServiceServer interface {
 	// Lists operations for the specified vrf.
 	// (-- api-linter: yc::1702::method-no-resource=disabled --)
 	ListVrfOperations(context.Context, *ListVrfOperationsRequest) (*ListVrfOperationsResponse, error)
+	// Lists access bindings for the specified VRF.
+	ListAccessBindings(context.Context, *access.ListAccessBindingsRequest) (*access.ListAccessBindingsResponse, error)
+	// Sets access bindings for the specified VRF.
+	SetAccessBindings(context.Context, *access.SetAccessBindingsRequest) (*operation.Operation, error)
+	// Updates access bindings for the specified VRF.
+	// (-- api-linter: yc::1705::http-method-mapping=disabled --)
+	UpdateAccessBindings(context.Context, *access.UpdateAccessBindingsRequest) (*operation.Operation, error)
 }
 
 // UnimplementedVrfServiceServer should be embedded to have
@@ -186,6 +234,15 @@ func (UnimplementedVrfServiceServer) DeleteVrf(context.Context, *DeleteVrfReques
 }
 func (UnimplementedVrfServiceServer) ListVrfOperations(context.Context, *ListVrfOperationsRequest) (*ListVrfOperationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListVrfOperations not implemented")
+}
+func (UnimplementedVrfServiceServer) ListAccessBindings(context.Context, *access.ListAccessBindingsRequest) (*access.ListAccessBindingsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAccessBindings not implemented")
+}
+func (UnimplementedVrfServiceServer) SetAccessBindings(context.Context, *access.SetAccessBindingsRequest) (*operation.Operation, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetAccessBindings not implemented")
+}
+func (UnimplementedVrfServiceServer) UpdateAccessBindings(context.Context, *access.UpdateAccessBindingsRequest) (*operation.Operation, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateAccessBindings not implemented")
 }
 func (UnimplementedVrfServiceServer) testEmbeddedByValue() {}
 
@@ -315,6 +372,60 @@ func _VrfService_ListVrfOperations_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VrfService_ListAccessBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(access.ListAccessBindingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VrfServiceServer).ListAccessBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VrfService_ListAccessBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VrfServiceServer).ListAccessBindings(ctx, req.(*access.ListAccessBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VrfService_SetAccessBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(access.SetAccessBindingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VrfServiceServer).SetAccessBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VrfService_SetAccessBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VrfServiceServer).SetAccessBindings(ctx, req.(*access.SetAccessBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VrfService_UpdateAccessBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(access.UpdateAccessBindingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VrfServiceServer).UpdateAccessBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VrfService_UpdateAccessBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VrfServiceServer).UpdateAccessBindings(ctx, req.(*access.UpdateAccessBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // VrfService_ServiceDesc is the grpc.ServiceDesc for VrfService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -345,6 +456,18 @@ var VrfService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListVrfOperations",
 			Handler:    _VrfService_ListVrfOperations_Handler,
+		},
+		{
+			MethodName: "ListAccessBindings",
+			Handler:    _VrfService_ListAccessBindings_Handler,
+		},
+		{
+			MethodName: "SetAccessBindings",
+			Handler:    _VrfService_SetAccessBindings_Handler,
+		},
+		{
+			MethodName: "UpdateAccessBindings",
+			Handler:    _VrfService_UpdateAccessBindings_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

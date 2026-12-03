@@ -8,6 +8,7 @@ package baremetal
 
 import (
 	context "context"
+	access "github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	operation "github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
@@ -26,6 +27,9 @@ const (
 	PrivateSubnetService_UpdatePrivateSubnet_FullMethodName         = "/yandex.cloud.baremetal.v2.PrivateSubnetService/UpdatePrivateSubnet"
 	PrivateSubnetService_DeletePrivateSubnet_FullMethodName         = "/yandex.cloud.baremetal.v2.PrivateSubnetService/DeletePrivateSubnet"
 	PrivateSubnetService_ListPrivateSubnetOperations_FullMethodName = "/yandex.cloud.baremetal.v2.PrivateSubnetService/ListPrivateSubnetOperations"
+	PrivateSubnetService_ListAccessBindings_FullMethodName          = "/yandex.cloud.baremetal.v2.PrivateSubnetService/ListAccessBindings"
+	PrivateSubnetService_SetAccessBindings_FullMethodName           = "/yandex.cloud.baremetal.v2.PrivateSubnetService/SetAccessBindings"
+	PrivateSubnetService_UpdateAccessBindings_FullMethodName        = "/yandex.cloud.baremetal.v2.PrivateSubnetService/UpdateAccessBindings"
 )
 
 // PrivateSubnetServiceClient is the client API for PrivateSubnetService service.
@@ -56,6 +60,13 @@ type PrivateSubnetServiceClient interface {
 	// Lists operations for the specified private subnet.
 	// (-- api-linter: yc::1702::method-no-resource=disabled --)
 	ListPrivateSubnetOperations(ctx context.Context, in *ListPrivateSubnetOperationsRequest, opts ...grpc.CallOption) (*ListPrivateSubnetOperationsResponse, error)
+	// Lists access bindings for the specified private subnet.
+	ListAccessBindings(ctx context.Context, in *access.ListAccessBindingsRequest, opts ...grpc.CallOption) (*access.ListAccessBindingsResponse, error)
+	// Sets access bindings for the specified private subnet.
+	SetAccessBindings(ctx context.Context, in *access.SetAccessBindingsRequest, opts ...grpc.CallOption) (*operation.Operation, error)
+	// Updates access bindings for the specified private subnet.
+	// (-- api-linter: yc::1705::http-method-mapping=disabled --)
+	UpdateAccessBindings(ctx context.Context, in *access.UpdateAccessBindingsRequest, opts ...grpc.CallOption) (*operation.Operation, error)
 }
 
 type privateSubnetServiceClient struct {
@@ -126,6 +137,36 @@ func (c *privateSubnetServiceClient) ListPrivateSubnetOperations(ctx context.Con
 	return out, nil
 }
 
+func (c *privateSubnetServiceClient) ListAccessBindings(ctx context.Context, in *access.ListAccessBindingsRequest, opts ...grpc.CallOption) (*access.ListAccessBindingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(access.ListAccessBindingsResponse)
+	err := c.cc.Invoke(ctx, PrivateSubnetService_ListAccessBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *privateSubnetServiceClient) SetAccessBindings(ctx context.Context, in *access.SetAccessBindingsRequest, opts ...grpc.CallOption) (*operation.Operation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(operation.Operation)
+	err := c.cc.Invoke(ctx, PrivateSubnetService_SetAccessBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *privateSubnetServiceClient) UpdateAccessBindings(ctx context.Context, in *access.UpdateAccessBindingsRequest, opts ...grpc.CallOption) (*operation.Operation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(operation.Operation)
+	err := c.cc.Invoke(ctx, PrivateSubnetService_UpdateAccessBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PrivateSubnetServiceServer is the server API for PrivateSubnetService service.
 // All implementations should embed UnimplementedPrivateSubnetServiceServer
 // for forward compatibility.
@@ -154,6 +195,13 @@ type PrivateSubnetServiceServer interface {
 	// Lists operations for the specified private subnet.
 	// (-- api-linter: yc::1702::method-no-resource=disabled --)
 	ListPrivateSubnetOperations(context.Context, *ListPrivateSubnetOperationsRequest) (*ListPrivateSubnetOperationsResponse, error)
+	// Lists access bindings for the specified private subnet.
+	ListAccessBindings(context.Context, *access.ListAccessBindingsRequest) (*access.ListAccessBindingsResponse, error)
+	// Sets access bindings for the specified private subnet.
+	SetAccessBindings(context.Context, *access.SetAccessBindingsRequest) (*operation.Operation, error)
+	// Updates access bindings for the specified private subnet.
+	// (-- api-linter: yc::1705::http-method-mapping=disabled --)
+	UpdateAccessBindings(context.Context, *access.UpdateAccessBindingsRequest) (*operation.Operation, error)
 }
 
 // UnimplementedPrivateSubnetServiceServer should be embedded to have
@@ -180,6 +228,15 @@ func (UnimplementedPrivateSubnetServiceServer) DeletePrivateSubnet(context.Conte
 }
 func (UnimplementedPrivateSubnetServiceServer) ListPrivateSubnetOperations(context.Context, *ListPrivateSubnetOperationsRequest) (*ListPrivateSubnetOperationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPrivateSubnetOperations not implemented")
+}
+func (UnimplementedPrivateSubnetServiceServer) ListAccessBindings(context.Context, *access.ListAccessBindingsRequest) (*access.ListAccessBindingsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAccessBindings not implemented")
+}
+func (UnimplementedPrivateSubnetServiceServer) SetAccessBindings(context.Context, *access.SetAccessBindingsRequest) (*operation.Operation, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetAccessBindings not implemented")
+}
+func (UnimplementedPrivateSubnetServiceServer) UpdateAccessBindings(context.Context, *access.UpdateAccessBindingsRequest) (*operation.Operation, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateAccessBindings not implemented")
 }
 func (UnimplementedPrivateSubnetServiceServer) testEmbeddedByValue() {}
 
@@ -309,6 +366,60 @@ func _PrivateSubnetService_ListPrivateSubnetOperations_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PrivateSubnetService_ListAccessBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(access.ListAccessBindingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PrivateSubnetServiceServer).ListAccessBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PrivateSubnetService_ListAccessBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PrivateSubnetServiceServer).ListAccessBindings(ctx, req.(*access.ListAccessBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PrivateSubnetService_SetAccessBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(access.SetAccessBindingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PrivateSubnetServiceServer).SetAccessBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PrivateSubnetService_SetAccessBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PrivateSubnetServiceServer).SetAccessBindings(ctx, req.(*access.SetAccessBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PrivateSubnetService_UpdateAccessBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(access.UpdateAccessBindingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PrivateSubnetServiceServer).UpdateAccessBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PrivateSubnetService_UpdateAccessBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PrivateSubnetServiceServer).UpdateAccessBindings(ctx, req.(*access.UpdateAccessBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PrivateSubnetService_ServiceDesc is the grpc.ServiceDesc for PrivateSubnetService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -339,6 +450,18 @@ var PrivateSubnetService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListPrivateSubnetOperations",
 			Handler:    _PrivateSubnetService_ListPrivateSubnetOperations_Handler,
+		},
+		{
+			MethodName: "ListAccessBindings",
+			Handler:    _PrivateSubnetService_ListAccessBindings_Handler,
+		},
+		{
+			MethodName: "SetAccessBindings",
+			Handler:    _PrivateSubnetService_SetAccessBindings_Handler,
+		},
+		{
+			MethodName: "UpdateAccessBindings",
+			Handler:    _PrivateSubnetService_UpdateAccessBindings_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

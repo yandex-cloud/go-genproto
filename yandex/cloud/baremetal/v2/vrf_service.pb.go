@@ -8,6 +8,7 @@ package baremetal
 
 import (
 	_ "github.com/yandex-cloud/go-genproto/yandex/cloud"
+	access "github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	_ "github.com/yandex-cloud/go-genproto/yandex/cloud/api"
 	operation "github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
@@ -836,7 +837,7 @@ var File_yandex_cloud_baremetal_v2_vrf_service_proto protoreflect.FileDescriptor
 
 const file_yandex_cloud_baremetal_v2_vrf_service_proto_rawDesc = "" +
 	"\n" +
-	"+yandex/cloud/baremetal/v2/vrf_service.proto\x12\x19yandex.cloud.baremetal.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a yandex/cloud/api/operation.proto\x1a#yandex/cloud/baremetal/v2/vrf.proto\x1a&yandex/cloud/operation/operation.proto\x1a\x1dyandex/cloud/validation.proto\"\x85\x01\n" +
+	"+yandex/cloud/baremetal/v2/vrf_service.proto\x12\x19yandex.cloud.baremetal.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a yandex/cloud/access/access.proto\x1a yandex/cloud/api/operation.proto\x1a#yandex/cloud/baremetal/v2/vrf.proto\x1a&yandex/cloud/operation/operation.proto\x1a\x1dyandex/cloud/validation.proto\"\x85\x01\n" +
 	"\rGetVrfRequest\x12\x1e\n" +
 	"\bcloud_id\x18\x01 \x01(\tB\x03\xe0A\x02R\acloudId\x12 \n" +
 	"\tfolder_id\x18\x02 \x01(\tB\x03\xe0A\x02R\bfolderId\x122\n" +
@@ -885,8 +886,7 @@ const file_yandex_cloud_baremetal_v2_vrf_service_proto_rawDesc = "" +
 	"\x1dMaterializeVrfPeeringMetadata\x12\x15\n" +
 	"\x06vrf_id\x18\x01 \x01(\tR\x05vrfId\"8\n" +
 	"\x1fDematerializeVrfPeeringMetadata\x12\x15\n" +
-	"\x06vrf_id\x18\x01 \x01(\tR\x05vrfId2\xae\n" +
-	"\n" +
+	"\x06vrf_id\x18\x01 \x01(\tR\x05vrfId2\xd7\x0f\n" +
 	"\n" +
 	"VrfService\x12\xb9\x01\n" +
 	"\x06GetVrf\x12(.yandex.cloud.baremetal.v2.GetVrfRequest\x1a\x1e.yandex.cloud.baremetal.v2.Vrf\"e\xdaA\x19cloud_id,folder_id,vrf_id\x82\xd3\xe4\x93\x02C\x12A/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs/{vrf_id}\x12\xba\x01\n" +
@@ -897,7 +897,12 @@ const file_yandex_cloud_baremetal_v2_vrf_service_proto_rawDesc = "" +
 	"\x11UpdateVrfMetadata\x12\x03Vrf\x82\xd3\xe4\x93\x02T:\x03vrf2M/baremetal/v2/clouds/{vrf.cloud_id}/folders/{vrf.folder_id}/vrfs/{vrf.vrf_id}\x12\xf1\x01\n" +
 	"\tDeleteVrf\x12+.yandex.cloud.baremetal.v2.DeleteVrfRequest\x1a!.yandex.cloud.operation.Operation\"\x93\x01\xdaA\x19cloud_id,folder_id,vrf_id\xb2\xd2**\n" +
 	"\x11DeleteVrfMetadata\x12\x15google.protobuf.Empty\x82\xd3\xe4\x93\x02C*A/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs/{vrf_id}\x12\xef\x01\n" +
-	"\x11ListVrfOperations\x123.yandex.cloud.baremetal.v2.ListVrfOperationsRequest\x1a4.yandex.cloud.baremetal.v2.ListVrfOperationsResponse\"o\xdaA\x19cloud_id,folder_id,vrf_id\x82\xd3\xe4\x93\x02M\x12K/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrf/{vrf_id}/operationsBl\n" +
+	"\x11ListVrfOperations\x123.yandex.cloud.baremetal.v2.ListVrfOperationsRequest\x1a4.yandex.cloud.baremetal.v2.ListVrfOperationsResponse\"o\xdaA\x19cloud_id,folder_id,vrf_id\x82\xd3\xe4\x93\x02M\x12K/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrf/{vrf_id}/operations\x12\xb2\x01\n" +
+	"\x12ListAccessBindings\x12..yandex.cloud.access.ListAccessBindingsRequest\x1a/.yandex.cloud.access.ListAccessBindingsResponse\";\x82\xd3\xe4\x93\x025\x123/baremetal/v2/vrfs/{resource_id}:listAccessBindings\x12\xf1\x01\n" +
+	"\x11SetAccessBindings\x12-.yandex.cloud.access.SetAccessBindingsRequest\x1a!.yandex.cloud.operation.Operation\"\x89\x01\xb2\xd2*H\n" +
+	" access.SetAccessBindingsMetadata\x12$access.AccessBindingsOperationResult\x82\xd3\xe4\x93\x027:\x01*\"2/baremetal/v2/vrfs/{resource_id}:setAccessBindings\x12\xfd\x01\n" +
+	"\x14UpdateAccessBindings\x120.yandex.cloud.access.UpdateAccessBindingsRequest\x1a!.yandex.cloud.operation.Operation\"\x8f\x01\xb2\xd2*K\n" +
+	"#access.UpdateAccessBindingsMetadata\x12$access.AccessBindingsOperationResult\x82\xd3\xe4\x93\x02::\x01*\"5/baremetal/v2/vrfs/{resource_id}:updateAccessBindingsBl\n" +
 	"!yandex.cloud.api.api.baremetal.v2ZGgithub.com/yandex-cloud/go-genproto/yandex/cloud/baremetal/v2;baremetalb\x06proto3"
 
 var (
@@ -914,22 +919,26 @@ func file_yandex_cloud_baremetal_v2_vrf_service_proto_rawDescGZIP() []byte {
 
 var file_yandex_cloud_baremetal_v2_vrf_service_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_yandex_cloud_baremetal_v2_vrf_service_proto_goTypes = []any{
-	(*GetVrfRequest)(nil),                   // 0: yandex.cloud.baremetal.v2.GetVrfRequest
-	(*ListVrfsRequest)(nil),                 // 1: yandex.cloud.baremetal.v2.ListVrfsRequest
-	(*ListVrfsResponse)(nil),                // 2: yandex.cloud.baremetal.v2.ListVrfsResponse
-	(*CreateVrfRequest)(nil),                // 3: yandex.cloud.baremetal.v2.CreateVrfRequest
-	(*CreateVrfMetadata)(nil),               // 4: yandex.cloud.baremetal.v2.CreateVrfMetadata
-	(*UpdateVrfRequest)(nil),                // 5: yandex.cloud.baremetal.v2.UpdateVrfRequest
-	(*UpdateVrfMetadata)(nil),               // 6: yandex.cloud.baremetal.v2.UpdateVrfMetadata
-	(*DeleteVrfRequest)(nil),                // 7: yandex.cloud.baremetal.v2.DeleteVrfRequest
-	(*DeleteVrfMetadata)(nil),               // 8: yandex.cloud.baremetal.v2.DeleteVrfMetadata
-	(*ListVrfOperationsRequest)(nil),        // 9: yandex.cloud.baremetal.v2.ListVrfOperationsRequest
-	(*ListVrfOperationsResponse)(nil),       // 10: yandex.cloud.baremetal.v2.ListVrfOperationsResponse
-	(*MaterializeVrfPeeringMetadata)(nil),   // 11: yandex.cloud.baremetal.v2.MaterializeVrfPeeringMetadata
-	(*DematerializeVrfPeeringMetadata)(nil), // 12: yandex.cloud.baremetal.v2.DematerializeVrfPeeringMetadata
-	(*Vrf)(nil),                             // 13: yandex.cloud.baremetal.v2.Vrf
-	(*fieldmaskpb.FieldMask)(nil),           // 14: google.protobuf.FieldMask
-	(*operation.Operation)(nil),             // 15: yandex.cloud.operation.Operation
+	(*GetVrfRequest)(nil),                      // 0: yandex.cloud.baremetal.v2.GetVrfRequest
+	(*ListVrfsRequest)(nil),                    // 1: yandex.cloud.baremetal.v2.ListVrfsRequest
+	(*ListVrfsResponse)(nil),                   // 2: yandex.cloud.baremetal.v2.ListVrfsResponse
+	(*CreateVrfRequest)(nil),                   // 3: yandex.cloud.baremetal.v2.CreateVrfRequest
+	(*CreateVrfMetadata)(nil),                  // 4: yandex.cloud.baremetal.v2.CreateVrfMetadata
+	(*UpdateVrfRequest)(nil),                   // 5: yandex.cloud.baremetal.v2.UpdateVrfRequest
+	(*UpdateVrfMetadata)(nil),                  // 6: yandex.cloud.baremetal.v2.UpdateVrfMetadata
+	(*DeleteVrfRequest)(nil),                   // 7: yandex.cloud.baremetal.v2.DeleteVrfRequest
+	(*DeleteVrfMetadata)(nil),                  // 8: yandex.cloud.baremetal.v2.DeleteVrfMetadata
+	(*ListVrfOperationsRequest)(nil),           // 9: yandex.cloud.baremetal.v2.ListVrfOperationsRequest
+	(*ListVrfOperationsResponse)(nil),          // 10: yandex.cloud.baremetal.v2.ListVrfOperationsResponse
+	(*MaterializeVrfPeeringMetadata)(nil),      // 11: yandex.cloud.baremetal.v2.MaterializeVrfPeeringMetadata
+	(*DematerializeVrfPeeringMetadata)(nil),    // 12: yandex.cloud.baremetal.v2.DematerializeVrfPeeringMetadata
+	(*Vrf)(nil),                                // 13: yandex.cloud.baremetal.v2.Vrf
+	(*fieldmaskpb.FieldMask)(nil),              // 14: google.protobuf.FieldMask
+	(*operation.Operation)(nil),                // 15: yandex.cloud.operation.Operation
+	(*access.ListAccessBindingsRequest)(nil),   // 16: yandex.cloud.access.ListAccessBindingsRequest
+	(*access.SetAccessBindingsRequest)(nil),    // 17: yandex.cloud.access.SetAccessBindingsRequest
+	(*access.UpdateAccessBindingsRequest)(nil), // 18: yandex.cloud.access.UpdateAccessBindingsRequest
+	(*access.ListAccessBindingsResponse)(nil),  // 19: yandex.cloud.access.ListAccessBindingsResponse
 }
 var file_yandex_cloud_baremetal_v2_vrf_service_proto_depIdxs = []int32{
 	13, // 0: yandex.cloud.baremetal.v2.ListVrfsResponse.vrfs:type_name -> yandex.cloud.baremetal.v2.Vrf
@@ -943,14 +952,20 @@ var file_yandex_cloud_baremetal_v2_vrf_service_proto_depIdxs = []int32{
 	5,  // 8: yandex.cloud.baremetal.v2.VrfService.UpdateVrf:input_type -> yandex.cloud.baremetal.v2.UpdateVrfRequest
 	7,  // 9: yandex.cloud.baremetal.v2.VrfService.DeleteVrf:input_type -> yandex.cloud.baremetal.v2.DeleteVrfRequest
 	9,  // 10: yandex.cloud.baremetal.v2.VrfService.ListVrfOperations:input_type -> yandex.cloud.baremetal.v2.ListVrfOperationsRequest
-	13, // 11: yandex.cloud.baremetal.v2.VrfService.GetVrf:output_type -> yandex.cloud.baremetal.v2.Vrf
-	2,  // 12: yandex.cloud.baremetal.v2.VrfService.ListVrfs:output_type -> yandex.cloud.baremetal.v2.ListVrfsResponse
-	15, // 13: yandex.cloud.baremetal.v2.VrfService.CreateVrf:output_type -> yandex.cloud.operation.Operation
-	15, // 14: yandex.cloud.baremetal.v2.VrfService.UpdateVrf:output_type -> yandex.cloud.operation.Operation
-	15, // 15: yandex.cloud.baremetal.v2.VrfService.DeleteVrf:output_type -> yandex.cloud.operation.Operation
-	10, // 16: yandex.cloud.baremetal.v2.VrfService.ListVrfOperations:output_type -> yandex.cloud.baremetal.v2.ListVrfOperationsResponse
-	11, // [11:17] is the sub-list for method output_type
-	5,  // [5:11] is the sub-list for method input_type
+	16, // 11: yandex.cloud.baremetal.v2.VrfService.ListAccessBindings:input_type -> yandex.cloud.access.ListAccessBindingsRequest
+	17, // 12: yandex.cloud.baremetal.v2.VrfService.SetAccessBindings:input_type -> yandex.cloud.access.SetAccessBindingsRequest
+	18, // 13: yandex.cloud.baremetal.v2.VrfService.UpdateAccessBindings:input_type -> yandex.cloud.access.UpdateAccessBindingsRequest
+	13, // 14: yandex.cloud.baremetal.v2.VrfService.GetVrf:output_type -> yandex.cloud.baremetal.v2.Vrf
+	2,  // 15: yandex.cloud.baremetal.v2.VrfService.ListVrfs:output_type -> yandex.cloud.baremetal.v2.ListVrfsResponse
+	15, // 16: yandex.cloud.baremetal.v2.VrfService.CreateVrf:output_type -> yandex.cloud.operation.Operation
+	15, // 17: yandex.cloud.baremetal.v2.VrfService.UpdateVrf:output_type -> yandex.cloud.operation.Operation
+	15, // 18: yandex.cloud.baremetal.v2.VrfService.DeleteVrf:output_type -> yandex.cloud.operation.Operation
+	10, // 19: yandex.cloud.baremetal.v2.VrfService.ListVrfOperations:output_type -> yandex.cloud.baremetal.v2.ListVrfOperationsResponse
+	19, // 20: yandex.cloud.baremetal.v2.VrfService.ListAccessBindings:output_type -> yandex.cloud.access.ListAccessBindingsResponse
+	15, // 21: yandex.cloud.baremetal.v2.VrfService.SetAccessBindings:output_type -> yandex.cloud.operation.Operation
+	15, // 22: yandex.cloud.baremetal.v2.VrfService.UpdateAccessBindings:output_type -> yandex.cloud.operation.Operation
+	14, // [14:23] is the sub-list for method output_type
+	5,  // [5:14] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name

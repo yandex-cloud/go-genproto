@@ -8,6 +8,7 @@ package baremetal
 
 import (
 	_ "github.com/yandex-cloud/go-genproto/yandex/cloud"
+	access "github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	_ "github.com/yandex-cloud/go-genproto/yandex/cloud/api"
 	operation "github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
@@ -741,7 +742,7 @@ var File_yandex_cloud_baremetal_v2_private_subnet_service_proto protoreflect.Fil
 
 const file_yandex_cloud_baremetal_v2_private_subnet_service_proto_rawDesc = "" +
 	"\n" +
-	"6yandex/cloud/baremetal/v2/private_subnet_service.proto\x12\x19yandex.cloud.baremetal.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a yandex/cloud/api/operation.proto\x1a.yandex/cloud/baremetal/v2/private_subnet.proto\x1a&yandex/cloud/operation/operation.proto\x1a\x1dyandex/cloud/validation.proto\"\x8c\x01\n" +
+	"6yandex/cloud/baremetal/v2/private_subnet_service.proto\x12\x19yandex.cloud.baremetal.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a yandex/cloud/access/access.proto\x1a yandex/cloud/api/operation.proto\x1a.yandex/cloud/baremetal/v2/private_subnet.proto\x1a&yandex/cloud/operation/operation.proto\x1a\x1dyandex/cloud/validation.proto\"\x8c\x01\n" +
 	"\x17GetPrivateSubnetRequest\x12\x1e\n" +
 	"\bcloud_id\x18\x01 \x01(\tB\x03\xe0A\x02R\acloudId\x12 \n" +
 	"\tfolder_id\x18\x02 \x01(\tB\x03\xe0A\x02R\bfolderId\x12/\n" +
@@ -786,7 +787,7 @@ const file_yandex_cloud_baremetal_v2_private_subnet_service_proto_rawDesc = "" +
 	"\n" +
 	"operations\x18\x01 \x03(\v2!.yandex.cloud.operation.OperationR\n" +
 	"operations\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xcf\r\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x96\x13\n" +
 	"\x14PrivateSubnetService\x12\xf8\x01\n" +
 	"\x10GetPrivateSubnet\x122.yandex.cloud.baremetal.v2.GetPrivateSubnetRequest\x1a(.yandex.cloud.baremetal.v2.PrivateSubnet\"\x85\x01\xdaA$cloud_id,folder_id,private_subnet_id\x82\xd3\xe4\x93\x02X\x12V/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/privateSubnets/{private_subnet_id}\x12\xe2\x01\n" +
 	"\x12ListPrivateSubnets\x124.yandex.cloud.baremetal.v2.ListPrivateSubnetsRequest\x1a5.yandex.cloud.baremetal.v2.ListPrivateSubnetsResponse\"_\xdaA\x12cloud_id,folder_id\x82\xd3\xe4\x93\x02D\x12B/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/privateSubnets\x12\x93\x02\n" +
@@ -796,7 +797,12 @@ const file_yandex_cloud_baremetal_v2_private_subnet_service_proto_rawDesc = "" +
 	"\x1bUpdatePrivateSubnetMetadata\x12\rPrivateSubnet\x82\xd3\xe4\x93\x02\x96\x01:\x0eprivate_subnet2\x83\x01/baremetal/v2/clouds/{private_subnet.cloud_id}/folders/{private_subnet.folder_id}/privateSubnets/{private_subnet.private_subnet_id}\x12\xaf\x02\n" +
 	"\x13DeletePrivateSubnet\x125.yandex.cloud.baremetal.v2.DeletePrivateSubnetRequest\x1a!.yandex.cloud.operation.Operation\"\xbd\x01\xdaA$cloud_id,folder_id,private_subnet_id\xb2\xd2*4\n" +
 	"\x1bDeletePrivateSubnetMetadata\x12\x15google.protobuf.Empty\x82\xd3\xe4\x93\x02X*V/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/privateSubnets/{private_subnet_id}\x12\xaf\x02\n" +
-	"\x1bListPrivateSubnetOperations\x12=.yandex.cloud.baremetal.v2.ListPrivateSubnetOperationsRequest\x1a>.yandex.cloud.baremetal.v2.ListPrivateSubnetOperationsResponse\"\x90\x01\xdaA$cloud_id,folder_id,private_subnet_id\x82\xd3\xe4\x93\x02c\x12a/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/privateSubnets/{private_subnet_id}/operationsBl\n" +
+	"\x1bListPrivateSubnetOperations\x12=.yandex.cloud.baremetal.v2.ListPrivateSubnetOperationsRequest\x1a>.yandex.cloud.baremetal.v2.ListPrivateSubnetOperationsResponse\"\x90\x01\xdaA$cloud_id,folder_id,private_subnet_id\x82\xd3\xe4\x93\x02c\x12a/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/privateSubnets/{private_subnet_id}/operations\x12\xbc\x01\n" +
+	"\x12ListAccessBindings\x12..yandex.cloud.access.ListAccessBindingsRequest\x1a/.yandex.cloud.access.ListAccessBindingsResponse\"E\x82\xd3\xe4\x93\x02?\x12=/baremetal/v2/privateSubnets/{resource_id}:listAccessBindings\x12\xfb\x01\n" +
+	"\x11SetAccessBindings\x12-.yandex.cloud.access.SetAccessBindingsRequest\x1a!.yandex.cloud.operation.Operation\"\x93\x01\xb2\xd2*H\n" +
+	" access.SetAccessBindingsMetadata\x12$access.AccessBindingsOperationResult\x82\xd3\xe4\x93\x02A:\x01*\"</baremetal/v2/privateSubnets/{resource_id}:setAccessBindings\x12\x87\x02\n" +
+	"\x14UpdateAccessBindings\x120.yandex.cloud.access.UpdateAccessBindingsRequest\x1a!.yandex.cloud.operation.Operation\"\x99\x01\xb2\xd2*K\n" +
+	"#access.UpdateAccessBindingsMetadata\x12$access.AccessBindingsOperationResult\x82\xd3\xe4\x93\x02D:\x01*\"?/baremetal/v2/privateSubnets/{resource_id}:updateAccessBindingsBl\n" +
 	"!yandex.cloud.api.api.baremetal.v2ZGgithub.com/yandex-cloud/go-genproto/yandex/cloud/baremetal/v2;baremetalb\x06proto3"
 
 var (
@@ -827,6 +833,10 @@ var file_yandex_cloud_baremetal_v2_private_subnet_service_proto_goTypes = []any{
 	(*PrivateSubnet)(nil),                       // 11: yandex.cloud.baremetal.v2.PrivateSubnet
 	(*fieldmaskpb.FieldMask)(nil),               // 12: google.protobuf.FieldMask
 	(*operation.Operation)(nil),                 // 13: yandex.cloud.operation.Operation
+	(*access.ListAccessBindingsRequest)(nil),    // 14: yandex.cloud.access.ListAccessBindingsRequest
+	(*access.SetAccessBindingsRequest)(nil),     // 15: yandex.cloud.access.SetAccessBindingsRequest
+	(*access.UpdateAccessBindingsRequest)(nil),  // 16: yandex.cloud.access.UpdateAccessBindingsRequest
+	(*access.ListAccessBindingsResponse)(nil),   // 17: yandex.cloud.access.ListAccessBindingsResponse
 }
 var file_yandex_cloud_baremetal_v2_private_subnet_service_proto_depIdxs = []int32{
 	11, // 0: yandex.cloud.baremetal.v2.ListPrivateSubnetsResponse.private_subnets:type_name -> yandex.cloud.baremetal.v2.PrivateSubnet
@@ -840,14 +850,20 @@ var file_yandex_cloud_baremetal_v2_private_subnet_service_proto_depIdxs = []int3
 	5,  // 8: yandex.cloud.baremetal.v2.PrivateSubnetService.UpdatePrivateSubnet:input_type -> yandex.cloud.baremetal.v2.UpdatePrivateSubnetRequest
 	7,  // 9: yandex.cloud.baremetal.v2.PrivateSubnetService.DeletePrivateSubnet:input_type -> yandex.cloud.baremetal.v2.DeletePrivateSubnetRequest
 	9,  // 10: yandex.cloud.baremetal.v2.PrivateSubnetService.ListPrivateSubnetOperations:input_type -> yandex.cloud.baremetal.v2.ListPrivateSubnetOperationsRequest
-	11, // 11: yandex.cloud.baremetal.v2.PrivateSubnetService.GetPrivateSubnet:output_type -> yandex.cloud.baremetal.v2.PrivateSubnet
-	2,  // 12: yandex.cloud.baremetal.v2.PrivateSubnetService.ListPrivateSubnets:output_type -> yandex.cloud.baremetal.v2.ListPrivateSubnetsResponse
-	13, // 13: yandex.cloud.baremetal.v2.PrivateSubnetService.CreatePrivateSubnet:output_type -> yandex.cloud.operation.Operation
-	13, // 14: yandex.cloud.baremetal.v2.PrivateSubnetService.UpdatePrivateSubnet:output_type -> yandex.cloud.operation.Operation
-	13, // 15: yandex.cloud.baremetal.v2.PrivateSubnetService.DeletePrivateSubnet:output_type -> yandex.cloud.operation.Operation
-	10, // 16: yandex.cloud.baremetal.v2.PrivateSubnetService.ListPrivateSubnetOperations:output_type -> yandex.cloud.baremetal.v2.ListPrivateSubnetOperationsResponse
-	11, // [11:17] is the sub-list for method output_type
-	5,  // [5:11] is the sub-list for method input_type
+	14, // 11: yandex.cloud.baremetal.v2.PrivateSubnetService.ListAccessBindings:input_type -> yandex.cloud.access.ListAccessBindingsRequest
+	15, // 12: yandex.cloud.baremetal.v2.PrivateSubnetService.SetAccessBindings:input_type -> yandex.cloud.access.SetAccessBindingsRequest
+	16, // 13: yandex.cloud.baremetal.v2.PrivateSubnetService.UpdateAccessBindings:input_type -> yandex.cloud.access.UpdateAccessBindingsRequest
+	11, // 14: yandex.cloud.baremetal.v2.PrivateSubnetService.GetPrivateSubnet:output_type -> yandex.cloud.baremetal.v2.PrivateSubnet
+	2,  // 15: yandex.cloud.baremetal.v2.PrivateSubnetService.ListPrivateSubnets:output_type -> yandex.cloud.baremetal.v2.ListPrivateSubnetsResponse
+	13, // 16: yandex.cloud.baremetal.v2.PrivateSubnetService.CreatePrivateSubnet:output_type -> yandex.cloud.operation.Operation
+	13, // 17: yandex.cloud.baremetal.v2.PrivateSubnetService.UpdatePrivateSubnet:output_type -> yandex.cloud.operation.Operation
+	13, // 18: yandex.cloud.baremetal.v2.PrivateSubnetService.DeletePrivateSubnet:output_type -> yandex.cloud.operation.Operation
+	10, // 19: yandex.cloud.baremetal.v2.PrivateSubnetService.ListPrivateSubnetOperations:output_type -> yandex.cloud.baremetal.v2.ListPrivateSubnetOperationsResponse
+	17, // 20: yandex.cloud.baremetal.v2.PrivateSubnetService.ListAccessBindings:output_type -> yandex.cloud.access.ListAccessBindingsResponse
+	13, // 21: yandex.cloud.baremetal.v2.PrivateSubnetService.SetAccessBindings:output_type -> yandex.cloud.operation.Operation
+	13, // 22: yandex.cloud.baremetal.v2.PrivateSubnetService.UpdateAccessBindings:output_type -> yandex.cloud.operation.Operation
+	14, // [14:23] is the sub-list for method output_type
+	5,  // [5:14] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
