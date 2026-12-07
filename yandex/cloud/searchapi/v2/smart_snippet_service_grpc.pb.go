@@ -27,8 +27,6 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
 // A set of methods for searching Smart Snippets.
-//
-// This service is not implemented yet.
 type SmartSnippetServiceClient interface {
 	// Returns Smart Snippets for documents matching the query.
 	Search(ctx context.Context, in *SmartSnippetSearchRequest, opts ...grpc.CallOption) (*SmartSnippetSearchResponse, error)
@@ -57,8 +55,6 @@ func (c *smartSnippetServiceClient) Search(ctx context.Context, in *SmartSnippet
 // for forward compatibility.
 //
 // A set of methods for searching Smart Snippets.
-//
-// This service is not implemented yet.
 type SmartSnippetServiceServer interface {
 	// Returns Smart Snippets for documents matching the query.
 	Search(context.Context, *SmartSnippetSearchRequest) (*SmartSnippetSearchResponse, error)

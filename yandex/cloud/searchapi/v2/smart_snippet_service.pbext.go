@@ -14,6 +14,10 @@ func (m *SmartSnippetSearchRequest) SetSearchOptions(v *SmartSnippetSearchOption
 	m.SearchOptions = v
 }
 
+func (m *SmartSnippetSearchRequest) SetEnricherOptions(v *SmartSnippetEnricherOptions) {
+	m.EnricherOptions = v
+}
+
 func (m *SmartSnippetSearchOptions) SetTld(v SmartSnippetTld) {
 	m.Tld = v
 }
@@ -32,6 +36,14 @@ func (m *SmartSnippetSearchOptions) SetNormalizeQuery(v bool) {
 
 func (m *SmartSnippetSearchOptions) SetResultsCount(v *int64) {
 	m.ResultsCount = v
+}
+
+func (m *SmartSnippetEnricherOptions) SetAdjacentFragmentSeparator(v *string) {
+	m.AdjacentFragmentSeparator = v
+}
+
+func (m *SmartSnippetEnricherOptions) SetNonAdjacentFragmentSeparator(v *string) {
+	m.NonAdjacentFragmentSeparator = v
 }
 
 func (m *SmartSnippetSearchResponse) SetResults(v []*SmartSnippetResult) {

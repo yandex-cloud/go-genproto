@@ -154,8 +154,10 @@ type SmartSnippetSearchRequest struct {
 	QueryText string `protobuf:"bytes,2,opt,name=query_text,json=queryText,proto3" json:"query_text,omitempty"`
 	// Common search settings.
 	SearchOptions *SmartSnippetSearchOptions `protobuf:"bytes,3,opt,name=search_options,json=searchOptions,proto3" json:"search_options,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Settings for assembling the information context.
+	EnricherOptions *SmartSnippetEnricherOptions `protobuf:"bytes,4,opt,name=enricher_options,json=enricherOptions,proto3" json:"enricher_options,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *SmartSnippetSearchRequest) Reset() {
@@ -205,6 +207,13 @@ func (x *SmartSnippetSearchRequest) GetQueryText() string {
 func (x *SmartSnippetSearchRequest) GetSearchOptions() *SmartSnippetSearchOptions {
 	if x != nil {
 		return x.SearchOptions
+	}
+	return nil
+}
+
+func (x *SmartSnippetSearchRequest) GetEnricherOptions() *SmartSnippetEnricherOptions {
+	if x != nil {
+		return x.EnricherOptions
 	}
 	return nil
 }
@@ -293,6 +302,63 @@ func (x *SmartSnippetSearchOptions) GetResultsCount() int64 {
 	return 0
 }
 
+// Settings for assembling the information context.
+type SmartSnippetEnricherOptions struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Separator between selected fragments that are adjacent in the source text.
+	// An empty string joins them without a separator. Omitting the field uses the default separator.
+	AdjacentFragmentSeparator *string `protobuf:"bytes,3,opt,name=adjacent_fragment_separator,json=adjacentFragmentSeparator,proto3,oneof" json:"adjacent_fragment_separator,omitempty"`
+	// Separator between selected fragments separated by omitted text in the source.
+	// An empty string joins them without a separator. Omitting the field uses the default separator.
+	NonAdjacentFragmentSeparator *string `protobuf:"bytes,4,opt,name=non_adjacent_fragment_separator,json=nonAdjacentFragmentSeparator,proto3,oneof" json:"non_adjacent_fragment_separator,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *SmartSnippetEnricherOptions) Reset() {
+	*x = SmartSnippetEnricherOptions{}
+	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SmartSnippetEnricherOptions) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SmartSnippetEnricherOptions) ProtoMessage() {}
+
+func (x *SmartSnippetEnricherOptions) ProtoReflect() protoreflect.Message {
+	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SmartSnippetEnricherOptions.ProtoReflect.Descriptor instead.
+func (*SmartSnippetEnricherOptions) Descriptor() ([]byte, []int) {
+	return file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *SmartSnippetEnricherOptions) GetAdjacentFragmentSeparator() string {
+	if x != nil && x.AdjacentFragmentSeparator != nil {
+		return *x.AdjacentFragmentSeparator
+	}
+	return ""
+}
+
+func (x *SmartSnippetEnricherOptions) GetNonAdjacentFragmentSeparator() string {
+	if x != nil && x.NonAdjacentFragmentSeparator != nil {
+		return *x.NonAdjacentFragmentSeparator
+	}
+	return ""
+}
+
 // Response containing Smart Snippets.
 type SmartSnippetSearchResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -306,7 +372,7 @@ type SmartSnippetSearchResponse struct {
 
 func (x *SmartSnippetSearchResponse) Reset() {
 	*x = SmartSnippetSearchResponse{}
-	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[2]
+	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -318,7 +384,7 @@ func (x *SmartSnippetSearchResponse) String() string {
 func (*SmartSnippetSearchResponse) ProtoMessage() {}
 
 func (x *SmartSnippetSearchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[2]
+	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -331,7 +397,7 @@ func (x *SmartSnippetSearchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmartSnippetSearchResponse.ProtoReflect.Descriptor instead.
 func (*SmartSnippetSearchResponse) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDescGZIP(), []int{2}
+	return file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *SmartSnippetSearchResponse) GetResults() []*SmartSnippetResult {
@@ -377,7 +443,7 @@ type SmartSnippetResult struct {
 
 func (x *SmartSnippetResult) Reset() {
 	*x = SmartSnippetResult{}
-	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[3]
+	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -389,7 +455,7 @@ func (x *SmartSnippetResult) String() string {
 func (*SmartSnippetResult) ProtoMessage() {}
 
 func (x *SmartSnippetResult) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[3]
+	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -402,7 +468,7 @@ func (x *SmartSnippetResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmartSnippetResult.ProtoReflect.Descriptor instead.
 func (*SmartSnippetResult) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDescGZIP(), []int{3}
+	return file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *SmartSnippetResult) GetUrl() string {
@@ -488,7 +554,7 @@ type SmartSnippetUrlMenuItem struct {
 
 func (x *SmartSnippetUrlMenuItem) Reset() {
 	*x = SmartSnippetUrlMenuItem{}
-	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[4]
+	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -500,7 +566,7 @@ func (x *SmartSnippetUrlMenuItem) String() string {
 func (*SmartSnippetUrlMenuItem) ProtoMessage() {}
 
 func (x *SmartSnippetUrlMenuItem) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[4]
+	mi := &file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -513,7 +579,7 @@ func (x *SmartSnippetUrlMenuItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmartSnippetUrlMenuItem.ProtoReflect.Descriptor instead.
 func (*SmartSnippetUrlMenuItem) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDescGZIP(), []int{4}
+	return file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *SmartSnippetUrlMenuItem) GetTitle() string {
@@ -534,19 +600,25 @@ var File_yandex_cloud_searchapi_v2_smart_snippet_service_proto protoreflect.File
 
 const file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDesc = "" +
 	"\n" +
-	"5yandex/cloud/searchapi/v2/smart_snippet_service.proto\x12\x19yandex.cloud.searchapi.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x1dyandex/cloud/validation.proto\"\xd1\x01\n" +
+	"5yandex/cloud/searchapi/v2/smart_snippet_service.proto\x12\x19yandex.cloud.searchapi.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x1dyandex/cloud/validation.proto\"\xb4\x02\n" +
 	"\x19SmartSnippetSearchRequest\x12)\n" +
 	"\tfolder_id\x18\x01 \x01(\tB\f\xe8\xc71\x01\x8a\xc81\x04<=50R\bfolderId\x12,\n" +
 	"\n" +
 	"query_text\x18\x02 \x01(\tB\r\xe8\xc71\x01\x8a\xc81\x05<=400R\tqueryText\x12[\n" +
-	"\x0esearch_options\x18\x03 \x01(\v24.yandex.cloud.searchapi.v2.SmartSnippetSearchOptionsR\rsearchOptions\"\xc9\x02\n" +
+	"\x0esearch_options\x18\x03 \x01(\v24.yandex.cloud.searchapi.v2.SmartSnippetSearchOptionsR\rsearchOptions\x12a\n" +
+	"\x10enricher_options\x18\x04 \x01(\v26.yandex.cloud.searchapi.v2.SmartSnippetEnricherOptionsR\x0fenricherOptions\"\xc9\x02\n" +
 	"\x19SmartSnippetSearchOptions\x12<\n" +
 	"\x03tld\x18\x01 \x01(\x0e2*.yandex.cloud.searchapi.v2.SmartSnippetTldR\x03tld\x12&\n" +
 	"\tregion_id\x18\x02 \x01(\tB\t\x8a\xc81\x05<=100R\bregionId\x12W\n" +
 	"\flocalization\x18\x03 \x03(\x0e23.yandex.cloud.searchapi.v2.SmartSnippetLocalizationR\flocalization\x12'\n" +
 	"\x0fnormalize_query\x18\x04 \x01(\bR\x0enormalizeQuery\x122\n" +
 	"\rresults_count\x18\x05 \x01(\x03B\b\xfa\xc71\x041-20H\x00R\fresultsCount\x88\x01\x01B\x10\n" +
-	"\x0e_results_count\"\x95\x01\n" +
+	"\x0e_results_count\"\x8c\x02\n" +
+	"\x1bSmartSnippetEnricherOptions\x12M\n" +
+	"\x1badjacent_fragment_separator\x18\x03 \x01(\tB\b\x8a\xc81\x04<=64H\x00R\x19adjacentFragmentSeparator\x88\x01\x01\x12T\n" +
+	"\x1fnon_adjacent_fragment_separator\x18\x04 \x01(\tB\b\x8a\xc81\x04<=64H\x01R\x1cnonAdjacentFragmentSeparator\x88\x01\x01B\x1e\n" +
+	"\x1c_adjacent_fragment_separatorB\"\n" +
+	" _non_adjacent_fragment_separatorJ\x04\b\x01\x10\x03\"\x95\x01\n" +
 	"\x1aSmartSnippetSearchResponse\x12G\n" +
 	"\aresults\x18\x01 \x03(\v2-.yandex.cloud.searchapi.v2.SmartSnippetResultR\aresults\x12.\n" +
 	"\x13response_message_id\x18\x02 \x01(\tR\x11responseMessageId\"\xb9\x03\n" +
@@ -595,29 +667,31 @@ func file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDescGZIP() []
 }
 
 var file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_goTypes = []any{
-	(SmartSnippetTld)(0),               // 0: yandex.cloud.searchapi.v2.SmartSnippetTld
-	(SmartSnippetLocalization)(0),      // 1: yandex.cloud.searchapi.v2.SmartSnippetLocalization
-	(*SmartSnippetSearchRequest)(nil),  // 2: yandex.cloud.searchapi.v2.SmartSnippetSearchRequest
-	(*SmartSnippetSearchOptions)(nil),  // 3: yandex.cloud.searchapi.v2.SmartSnippetSearchOptions
-	(*SmartSnippetSearchResponse)(nil), // 4: yandex.cloud.searchapi.v2.SmartSnippetSearchResponse
-	(*SmartSnippetResult)(nil),         // 5: yandex.cloud.searchapi.v2.SmartSnippetResult
-	(*SmartSnippetUrlMenuItem)(nil),    // 6: yandex.cloud.searchapi.v2.SmartSnippetUrlMenuItem
+	(SmartSnippetTld)(0),                // 0: yandex.cloud.searchapi.v2.SmartSnippetTld
+	(SmartSnippetLocalization)(0),       // 1: yandex.cloud.searchapi.v2.SmartSnippetLocalization
+	(*SmartSnippetSearchRequest)(nil),   // 2: yandex.cloud.searchapi.v2.SmartSnippetSearchRequest
+	(*SmartSnippetSearchOptions)(nil),   // 3: yandex.cloud.searchapi.v2.SmartSnippetSearchOptions
+	(*SmartSnippetEnricherOptions)(nil), // 4: yandex.cloud.searchapi.v2.SmartSnippetEnricherOptions
+	(*SmartSnippetSearchResponse)(nil),  // 5: yandex.cloud.searchapi.v2.SmartSnippetSearchResponse
+	(*SmartSnippetResult)(nil),          // 6: yandex.cloud.searchapi.v2.SmartSnippetResult
+	(*SmartSnippetUrlMenuItem)(nil),     // 7: yandex.cloud.searchapi.v2.SmartSnippetUrlMenuItem
 }
 var file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_depIdxs = []int32{
 	3, // 0: yandex.cloud.searchapi.v2.SmartSnippetSearchRequest.search_options:type_name -> yandex.cloud.searchapi.v2.SmartSnippetSearchOptions
-	0, // 1: yandex.cloud.searchapi.v2.SmartSnippetSearchOptions.tld:type_name -> yandex.cloud.searchapi.v2.SmartSnippetTld
-	1, // 2: yandex.cloud.searchapi.v2.SmartSnippetSearchOptions.localization:type_name -> yandex.cloud.searchapi.v2.SmartSnippetLocalization
-	5, // 3: yandex.cloud.searchapi.v2.SmartSnippetSearchResponse.results:type_name -> yandex.cloud.searchapi.v2.SmartSnippetResult
-	6, // 4: yandex.cloud.searchapi.v2.SmartSnippetResult.url_menu:type_name -> yandex.cloud.searchapi.v2.SmartSnippetUrlMenuItem
-	2, // 5: yandex.cloud.searchapi.v2.SmartSnippetService.Search:input_type -> yandex.cloud.searchapi.v2.SmartSnippetSearchRequest
-	4, // 6: yandex.cloud.searchapi.v2.SmartSnippetService.Search:output_type -> yandex.cloud.searchapi.v2.SmartSnippetSearchResponse
-	6, // [6:7] is the sub-list for method output_type
-	5, // [5:6] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	4, // 1: yandex.cloud.searchapi.v2.SmartSnippetSearchRequest.enricher_options:type_name -> yandex.cloud.searchapi.v2.SmartSnippetEnricherOptions
+	0, // 2: yandex.cloud.searchapi.v2.SmartSnippetSearchOptions.tld:type_name -> yandex.cloud.searchapi.v2.SmartSnippetTld
+	1, // 3: yandex.cloud.searchapi.v2.SmartSnippetSearchOptions.localization:type_name -> yandex.cloud.searchapi.v2.SmartSnippetLocalization
+	6, // 4: yandex.cloud.searchapi.v2.SmartSnippetSearchResponse.results:type_name -> yandex.cloud.searchapi.v2.SmartSnippetResult
+	7, // 5: yandex.cloud.searchapi.v2.SmartSnippetResult.url_menu:type_name -> yandex.cloud.searchapi.v2.SmartSnippetUrlMenuItem
+	2, // 6: yandex.cloud.searchapi.v2.SmartSnippetService.Search:input_type -> yandex.cloud.searchapi.v2.SmartSnippetSearchRequest
+	5, // 7: yandex.cloud.searchapi.v2.SmartSnippetService.Search:output_type -> yandex.cloud.searchapi.v2.SmartSnippetSearchResponse
+	7, // [7:8] is the sub-list for method output_type
+	6, // [6:7] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_init() }
@@ -626,13 +700,14 @@ func file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_init() {
 		return
 	}
 	file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[1].OneofWrappers = []any{}
+	file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_msgTypes[2].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDesc), len(file_yandex_cloud_searchapi_v2_smart_snippet_service_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
