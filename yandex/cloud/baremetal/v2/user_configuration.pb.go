@@ -482,9 +482,13 @@ type UserConfiguration struct {
 	// Selects one device instead of CPU, RAM, disks, NIC, PSU and GPU components.
 	DeviceId string `protobuf:"bytes,13,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
 	// Type of server determined by the selected configuration. Ignored on input.
-	ServerType    ServerType `protobuf:"varint,14,opt,name=server_type,json=serverType,proto3,enum=yandex.cloud.baremetal.v2.ServerType" json:"server_type,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	ServerType ServerType `protobuf:"varint,14,opt,name=server_type,json=serverType,proto3,enum=yandex.cloud.baremetal.v2.ServerType" json:"server_type,omitempty"`
+	// ID of the product selected for the server order.
+	// To get available product IDs, use [ConfigurationService.ListServerProducts].
+	// Leave empty to order a general-purpose server.
+	ServerProductId string `protobuf:"bytes,17,opt,name=server_product_id,json=serverProductId,proto3" json:"server_product_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *UserConfiguration) Reset() {
@@ -580,6 +584,13 @@ func (x *UserConfiguration) GetServerType() ServerType {
 	return ServerType_SERVER_TYPE_UNSPECIFIED
 }
 
+func (x *UserConfiguration) GetServerProductId() string {
+	if x != nil {
+		return x.ServerProductId
+	}
+	return ""
+}
+
 type NetworkInterfacesOptionSpec_MCLagOptions struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -644,7 +655,7 @@ const file_yandex_cloud_baremetal_v2_user_configuration_proto_rawDesc = "" +
 	"\n" +
 	"\x06PUBLIC\x10\x02\"\n" +
 	"\n" +
-	"\bUserPool\"\x8a\x05\n" +
+	"\bUserPool\"\xc4\x05\n" +
 	"\x11UserConfiguration\x121\n" +
 	"\x10configuration_id\x18\x01 \x01(\tB\x06\xe0A\b\xe0A\x03R\x0fconfigurationId\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tB\x03\xe0A\x02R\x04name\x129\n" +
@@ -657,8 +668,9 @@ const file_yandex_cloud_baremetal_v2_user_configuration_proto_rawDesc = "" +
 	"\x15mounting_availability\x18\f \x01(\x0e2/.yandex.cloud.baremetal.v2.MountingAvailabilityB\x03\xe0A\x03R\x14mountingAvailability\x12(\n" +
 	"\tdevice_id\x18\r \x01(\tB\v\xe0A\x01\x8a\xc81\x04<=50R\bdeviceId\x12K\n" +
 	"\vserver_type\x18\x0e \x01(\x0e2%.yandex.cloud.baremetal.v2.ServerTypeB\x03\xe0A\x03R\n" +
-	"serverTypeJ\x04\b\x06\x10\n" +
-	"J\x04\b\v\x10\f*]\n" +
+	"serverType\x122\n" +
+	"\x11server_product_id\x18\x11 \x01(\tB\x06\xe0A\x01\xe0A\x05R\x0fserverProductIdJ\x04\b\x06\x10\n" +
+	"J\x04\b\v\x10\fJ\x04\b\x0f\x10\x11*]\n" +
 	"\x14MountingAvailability\x12%\n" +
 	"!MOUNTING_AVAILABILITY_UNSPECIFIED\x10\x00\x12\r\n" +
 	"\tAVAILABLE\x10\x01\x12\x0f\n" +

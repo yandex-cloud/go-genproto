@@ -73,3 +73,7 @@ func (m *UserConfiguration) SetDeviceId(v string) {
 func (m *UserConfiguration) SetServerType(v ServerType) {
 	m.ServerType = v
 }
+
+func (m *UserConfiguration) SetServerProductId(v string) {
+	m.ServerProductId = v
+}

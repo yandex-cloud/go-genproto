@@ -39,6 +39,8 @@ const (
 	Instance_DEPRECATED Instance_State = 5
 	// Subscription deleted.
 	Instance_DELETED Instance_State = 6
+	// The initial purchase was cancelled before its first billing event.
+	Instance_PURCHASE_CANCELLED Instance_State = 7
 )
 
 // Enum value maps for Instance_State.
@@ -51,15 +53,17 @@ var (
 		4: "EXPIRED",
 		5: "DEPRECATED",
 		6: "DELETED",
+		7: "PURCHASE_CANCELLED",
 	}
 	Instance_State_value = map[string]int32{
-		"STATE_UNSPECIFIED": 0,
-		"PENDING":           1,
-		"ACTIVE":            2,
-		"CANCELLED":         3,
-		"EXPIRED":           4,
-		"DEPRECATED":        5,
-		"DELETED":           6,
+		"STATE_UNSPECIFIED":  0,
+		"PENDING":            1,
+		"ACTIVE":             2,
+		"CANCELLED":          3,
+		"EXPIRED":            4,
+		"DEPRECATED":         5,
+		"DELETED":            6,
+		"PURCHASE_CANCELLED": 7,
 	}
 )
 
@@ -265,7 +269,7 @@ var File_yandex_cloud_marketplace_licensemanager_v1_instance_proto protoreflect.
 
 const file_yandex_cloud_marketplace_licensemanager_v1_instance_proto_rawDesc = "" +
 	"\n" +
-	"9yandex/cloud/marketplace/licensemanager/v1/instance.proto\x12*yandex.cloud.marketplace.licensemanager.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1aByandex/cloud/marketplace/licensemanager/v1/external_instance.proto\x1a5yandex/cloud/marketplace/licensemanager/v1/lock.proto\x1a9yandex/cloud/marketplace/licensemanager/v1/template.proto\"\xb5\a\n" +
+	"9yandex/cloud/marketplace/licensemanager/v1/instance.proto\x12*yandex.cloud.marketplace.licensemanager.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1aByandex/cloud/marketplace/licensemanager/v1/external_instance.proto\x1a5yandex/cloud/marketplace/licensemanager/v1/lock.proto\x1a9yandex/cloud/marketplace/licensemanager/v1/template.proto\"\xce\a\n" +
 	"\bInstance\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bcloud_id\x18\x02 \x01(\tR\acloudId\x12\x1b\n" +
@@ -286,7 +290,7 @@ const file_yandex_cloud_marketplace_licensemanager_v1_instance_proto_rawDesc = "
 	"\x05locks\x18\f \x03(\v20.yandex.cloud.marketplace.licensemanager.v1.LockR\x05locks\x12_\n" +
 	"\x10license_template\x18\r \x01(\v24.yandex.cloud.marketplace.licensemanager.v1.TemplateR\x0flicenseTemplate\x12\"\n" +
 	"\fprolongation\x182 \x01(\bR\fprolongation\x12i\n" +
-	"\x11external_instance\x181 \x01(\v2<.yandex.cloud.marketplace.licensemanager.v1.ExternalInstanceR\x10externalInstance\"p\n" +
+	"\x11external_instance\x181 \x01(\v2<.yandex.cloud.marketplace.licensemanager.v1.ExternalInstanceR\x10externalInstance\"\x88\x01\n" +
 	"\x05State\x12\x15\n" +
 	"\x11STATE_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aPENDING\x10\x01\x12\n" +
@@ -296,7 +300,8 @@ const file_yandex_cloud_marketplace_licensemanager_v1_instance_proto_rawDesc = "
 	"\aEXPIRED\x10\x04\x12\x0e\n" +
 	"\n" +
 	"DEPRECATED\x10\x05\x12\v\n" +
-	"\aDELETED\x10\x06J\x04\b\x06\x10\aJ\x04\b\x0f\x101B\x8f\x01\n" +
+	"\aDELETED\x10\x06\x12\x16\n" +
+	"\x12PURCHASE_CANCELLED\x10\aJ\x04\b\x06\x10\aJ\x04\b\x0f\x101B\x8f\x01\n" +
 	".yandex.cloud.api.marketplace.licensemanager.v1Z]github.com/yandex-cloud/go-genproto/yandex/cloud/marketplace/licensemanager/v1;licensemanagerb\x06proto3"
 
 var (
