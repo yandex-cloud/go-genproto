@@ -26,7 +26,8 @@ const (
 type TimeGrouping int32
 
 const (
-	TimeGrouping_TIME_GROUPING_UNSPECIFIED TimeGrouping = 0 // Default unspecified value. Typically treated as DAY.
+	// Default unspecified value. Typically treated as DAY.
+	TimeGrouping_TIME_GROUPING_UNSPECIFIED TimeGrouping = 0
 	// Group reports by day.
 	TimeGrouping_DAY TimeGrouping = 1
 	// Group reports by week.
@@ -90,11 +91,16 @@ func (TimeGrouping) EnumDescriptor() ([]byte, []int) {
 type Currency int32
 
 const (
-	Currency_CURRENCY_UNSPECIFIED Currency = 0 // Unspecified or unknown currency.
-	Currency_RUB                  Currency = 1 // Russian Ruble
-	Currency_USD                  Currency = 2 // US Dollar
-	Currency_KZT                  Currency = 3 // Kazakhstani Tenge
-	Currency_EUR                  Currency = 4 // Euro
+	// Unspecified or unknown currency.
+	Currency_CURRENCY_UNSPECIFIED Currency = 0
+	// Russian Ruble
+	Currency_RUB Currency = 1
+	// US Dollar
+	Currency_USD Currency = 2
+	// Kazakhstani Tenge
+	Currency_KZT Currency = 3
+	// Euro
+	Currency_EUR Currency = 4
 )
 
 // Enum value maps for Currency.
@@ -140,6 +146,59 @@ func (x Currency) Number() protoreflect.EnumNumber {
 // Deprecated: Use Currency.Descriptor instead.
 func (Currency) EnumDescriptor() ([]byte, []int) {
 	return file_yandex_cloud_billing_usage_records_v1_common_types_proto_rawDescGZIP(), []int{1}
+}
+
+// Enum for supported ordering modes
+type OrderingMode int32
+
+const (
+	// Unspecified ordering mode.
+	OrderingMode_ORDERING_MODE_UNSPECIFIED OrderingMode = 0
+	// ascending order
+	OrderingMode_ORDERING_MODE_ASC OrderingMode = 1
+	// descending order
+	OrderingMode_ORDERING_MODE_DESC OrderingMode = 2
+)
+
+// Enum value maps for OrderingMode.
+var (
+	OrderingMode_name = map[int32]string{
+		0: "ORDERING_MODE_UNSPECIFIED",
+		1: "ORDERING_MODE_ASC",
+		2: "ORDERING_MODE_DESC",
+	}
+	OrderingMode_value = map[string]int32{
+		"ORDERING_MODE_UNSPECIFIED": 0,
+		"ORDERING_MODE_ASC":         1,
+		"ORDERING_MODE_DESC":        2,
+	}
+)
+
+func (x OrderingMode) Enum() *OrderingMode {
+	p := new(OrderingMode)
+	*p = x
+	return p
+}
+
+func (x OrderingMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (OrderingMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_yandex_cloud_billing_usage_records_v1_common_types_proto_enumTypes[2].Descriptor()
+}
+
+func (OrderingMode) Type() protoreflect.EnumType {
+	return &file_yandex_cloud_billing_usage_records_v1_common_types_proto_enumTypes[2]
+}
+
+func (x OrderingMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use OrderingMode.Descriptor instead.
+func (OrderingMode) EnumDescriptor() ([]byte, []int) {
+	return file_yandex_cloud_billing_usage_records_v1_common_types_proto_rawDescGZIP(), []int{2}
 }
 
 // StringDecimal representation for financial values
@@ -208,7 +267,11 @@ const file_yandex_cloud_billing_usage_records_v1_common_types_proto_rawDesc = ""
 	"\x03RUB\x10\x01\x12\a\n" +
 	"\x03USD\x10\x02\x12\a\n" +
 	"\x03KZT\x10\x03\x12\a\n" +
-	"\x03EUR\x10\x04B\x83\x01\n" +
+	"\x03EUR\x10\x04*\\\n" +
+	"\fOrderingMode\x12\x1d\n" +
+	"\x19ORDERING_MODE_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11ORDERING_MODE_ASC\x10\x01\x12\x16\n" +
+	"\x12ORDERING_MODE_DESC\x10\x02B\x83\x01\n" +
 	")yandex.cloud.api.billing.usage_records.v1ZVgithub.com/yandex-cloud/go-genproto/yandex/cloud/billing/usage_records/v1;usageRecordsb\x06proto3"
 
 var (
@@ -223,12 +286,13 @@ func file_yandex_cloud_billing_usage_records_v1_common_types_proto_rawDescGZIP()
 	return file_yandex_cloud_billing_usage_records_v1_common_types_proto_rawDescData
 }
 
-var file_yandex_cloud_billing_usage_records_v1_common_types_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_yandex_cloud_billing_usage_records_v1_common_types_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_yandex_cloud_billing_usage_records_v1_common_types_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_yandex_cloud_billing_usage_records_v1_common_types_proto_goTypes = []any{
 	(TimeGrouping)(0),     // 0: yandex.cloud.billing.usage_records.v1.TimeGrouping
 	(Currency)(0),         // 1: yandex.cloud.billing.usage_records.v1.Currency
-	(*StringDecimal)(nil), // 2: yandex.cloud.billing.usage_records.v1.StringDecimal
+	(OrderingMode)(0),     // 2: yandex.cloud.billing.usage_records.v1.OrderingMode
+	(*StringDecimal)(nil), // 3: yandex.cloud.billing.usage_records.v1.StringDecimal
 }
 var file_yandex_cloud_billing_usage_records_v1_common_types_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -248,7 +312,7 @@ func file_yandex_cloud_billing_usage_records_v1_common_types_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_yandex_cloud_billing_usage_records_v1_common_types_proto_rawDesc), len(file_yandex_cloud_billing_usage_records_v1_common_types_proto_rawDesc)),
-			NumEnums:      2,
+			NumEnums:      3,
 			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,

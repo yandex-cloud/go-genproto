@@ -23,114 +23,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ListServerProductsRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Maximum number of products to return. Defaults to 20.
-	PageSize int64 `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// Page token returned by the previous [ListServerProducts] call.
-	PageToken     string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListServerProductsRequest) Reset() {
-	*x = ListServerProductsRequest{}
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListServerProductsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListServerProductsRequest) ProtoMessage() {}
-
-func (x *ListServerProductsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListServerProductsRequest.ProtoReflect.Descriptor instead.
-func (*ListServerProductsRequest) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *ListServerProductsRequest) GetPageSize() int64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *ListServerProductsRequest) GetPageToken() string {
-	if x != nil {
-		return x.PageToken
-	}
-	return ""
-}
-
-type ListServerProductsResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Products available for custom server orders.
-	ServerProducts []*ServerProduct `protobuf:"bytes,1,rep,name=server_products,json=serverProducts,proto3" json:"server_products,omitempty"`
-	// Token for the next page. Empty when there are no more products.
-	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListServerProductsResponse) Reset() {
-	*x = ListServerProductsResponse{}
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListServerProductsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListServerProductsResponse) ProtoMessage() {}
-
-func (x *ListServerProductsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListServerProductsResponse.ProtoReflect.Descriptor instead.
-func (*ListServerProductsResponse) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *ListServerProductsResponse) GetServerProducts() []*ServerProduct {
-	if x != nil {
-		return x.ServerProducts
-	}
-	return nil
-}
-
-func (x *ListServerProductsResponse) GetNextPageToken() string {
-	if x != nil {
-		return x.NextPageToken
-	}
-	return ""
-}
-
 type ListConfigurationRentalPeriodsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of the Configuration resource to return.
@@ -151,7 +43,7 @@ type ListConfigurationRentalPeriodsRequest struct {
 
 func (x *ListConfigurationRentalPeriodsRequest) Reset() {
 	*x = ListConfigurationRentalPeriodsRequest{}
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[2]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -163,7 +55,7 @@ func (x *ListConfigurationRentalPeriodsRequest) String() string {
 func (*ListConfigurationRentalPeriodsRequest) ProtoMessage() {}
 
 func (x *ListConfigurationRentalPeriodsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[2]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -176,7 +68,7 @@ func (x *ListConfigurationRentalPeriodsRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ListConfigurationRentalPeriodsRequest.ProtoReflect.Descriptor instead.
 func (*ListConfigurationRentalPeriodsRequest) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{2}
+	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *ListConfigurationRentalPeriodsRequest) GetConfigurationId() string {
@@ -216,7 +108,7 @@ type ListConfigurationRentalPeriodsResponse struct {
 
 func (x *ListConfigurationRentalPeriodsResponse) Reset() {
 	*x = ListConfigurationRentalPeriodsResponse{}
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[3]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -228,7 +120,7 @@ func (x *ListConfigurationRentalPeriodsResponse) String() string {
 func (*ListConfigurationRentalPeriodsResponse) ProtoMessage() {}
 
 func (x *ListConfigurationRentalPeriodsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[3]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -241,7 +133,7 @@ func (x *ListConfigurationRentalPeriodsResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListConfigurationRentalPeriodsResponse.ProtoReflect.Descriptor instead.
 func (*ListConfigurationRentalPeriodsResponse) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{3}
+	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *ListConfigurationRentalPeriodsResponse) GetRentalPeriods() []*RentalPeriod {
@@ -268,7 +160,7 @@ type ResolveConfigurationDefaultStorageRequest struct {
 
 func (x *ResolveConfigurationDefaultStorageRequest) Reset() {
 	*x = ResolveConfigurationDefaultStorageRequest{}
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[4]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -280,7 +172,7 @@ func (x *ResolveConfigurationDefaultStorageRequest) String() string {
 func (*ResolveConfigurationDefaultStorageRequest) ProtoMessage() {}
 
 func (x *ResolveConfigurationDefaultStorageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[4]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -293,7 +185,7 @@ func (x *ResolveConfigurationDefaultStorageRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use ResolveConfigurationDefaultStorageRequest.ProtoReflect.Descriptor instead.
 func (*ResolveConfigurationDefaultStorageRequest) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{4}
+	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ResolveConfigurationDefaultStorageRequest) GetConfigurationId() string {
@@ -313,7 +205,7 @@ type ResolveConfigurationsDefaultStoragesRequest struct {
 
 func (x *ResolveConfigurationsDefaultStoragesRequest) Reset() {
 	*x = ResolveConfigurationsDefaultStoragesRequest{}
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[5]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -325,7 +217,7 @@ func (x *ResolveConfigurationsDefaultStoragesRequest) String() string {
 func (*ResolveConfigurationsDefaultStoragesRequest) ProtoMessage() {}
 
 func (x *ResolveConfigurationsDefaultStoragesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[5]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -338,7 +230,7 @@ func (x *ResolveConfigurationsDefaultStoragesRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use ResolveConfigurationsDefaultStoragesRequest.ProtoReflect.Descriptor instead.
 func (*ResolveConfigurationsDefaultStoragesRequest) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{5}
+	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ResolveConfigurationsDefaultStoragesRequest) GetConfigurationIds() []string {
@@ -358,7 +250,7 @@ type ResolveConfigurationsDefaultStoragesResponse struct {
 
 func (x *ResolveConfigurationsDefaultStoragesResponse) Reset() {
 	*x = ResolveConfigurationsDefaultStoragesResponse{}
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[6]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -370,7 +262,7 @@ func (x *ResolveConfigurationsDefaultStoragesResponse) String() string {
 func (*ResolveConfigurationsDefaultStoragesResponse) ProtoMessage() {}
 
 func (x *ResolveConfigurationsDefaultStoragesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[6]
+	mi := &file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -383,7 +275,7 @@ func (x *ResolveConfigurationsDefaultStoragesResponse) ProtoReflect() protorefle
 
 // Deprecated: Use ResolveConfigurationsDefaultStoragesResponse.ProtoReflect.Descriptor instead.
 func (*ResolveConfigurationsDefaultStoragesResponse) Descriptor() ([]byte, []int) {
-	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{6}
+	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ResolveConfigurationsDefaultStoragesResponse) GetDefaultStorages() []*DefaultStorage {
@@ -397,14 +289,7 @@ var File_yandex_cloud_baremetal_v2_configuration_service_proto protoreflect.File
 
 const file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDesc = "" +
 	"\n" +
-	"5yandex/cloud/baremetal/v2/configuration_service.proto\x12\x19yandex.cloud.baremetal.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a-yandex/cloud/baremetal/v2/configuration.proto\x1a-yandex/cloud/baremetal/v2/rental_period.proto\x1a.yandex/cloud/baremetal/v2/server_product.proto\x1a\x1dyandex/cloud/validation.proto\"k\n" +
-	"\x19ListServerProductsRequest\x12*\n" +
-	"\tpage_size\x18\x01 \x01(\x03B\r\xe0A\x01\xfa\xc71\x060-1000R\bpageSize\x12\"\n" +
-	"\n" +
-	"page_token\x18\x02 \x01(\tB\x03\xe0A\x01R\tpageToken\"\x97\x01\n" +
-	"\x1aListServerProductsResponse\x12Q\n" +
-	"\x0fserver_products\x18\x01 \x03(\v2(.yandex.cloud.baremetal.v2.ServerProductR\x0eserverProducts\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xbf\x01\n" +
+	"5yandex/cloud/baremetal/v2/configuration_service.proto\x12\x19yandex.cloud.baremetal.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a-yandex/cloud/baremetal/v2/configuration.proto\x1a-yandex/cloud/baremetal/v2/rental_period.proto\x1a\x1dyandex/cloud/validation.proto\"\xbf\x01\n" +
 	"%ListConfigurationRentalPeriodsRequest\x12F\n" +
 	"\x10configuration_id\x18\x01 \x01(\tB\x1b\xe0A\x02\xf2\xc71\x0e[a-z][a-z0-9]*\x8a\xc81\x0220R\x0fconfigurationId\x12*\n" +
 	"\tpage_size\x18\x02 \x01(\x03B\r\xe0A\x01\xfa\xc71\x06<=1000R\bpageSize\x12\"\n" +
@@ -418,9 +303,8 @@ const file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDesc = "" +
 	"+ResolveConfigurationsDefaultStoragesRequest\x12U\n" +
 	"\x11configuration_ids\x18\x01 \x03(\tB(\xe0A\x02\xf2\xc71\x0e[a-z][a-z0-9]*\x82\xc81\x051-100\x8a\xc81\x0220\x90\xc81\x01R\x10configurationIds\"\x84\x01\n" +
 	",ResolveConfigurationsDefaultStoragesResponse\x12T\n" +
-	"\x10default_storages\x18\x01 \x03(\v2).yandex.cloud.baremetal.v2.DefaultStorageR\x0fdefaultStorages2\xb3\a\n" +
-	"\x14ConfigurationService\x12\xa7\x01\n" +
-	"\x12ListServerProducts\x124.yandex.cloud.baremetal.v2.ListServerProductsRequest\x1a5.yandex.cloud.baremetal.v2.ListServerProductsResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/baremetal/v2/serverProducts\x12\xff\x01\n" +
+	"\x10default_storages\x18\x01 \x03(\v2).yandex.cloud.baremetal.v2.DefaultStorageR\x0fdefaultStorages2\x89\x06\n" +
+	"\x14ConfigurationService\x12\xff\x01\n" +
 	"\x1eListConfigurationRentalPeriods\x12@.yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsRequest\x1aA.yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsResponse\"X\xdaA\x10configuration_id\x82\xd3\xe4\x93\x02?\x12=/baremetal/v2/configurations/{configuration_id}/rentalPeriods\x12\xf7\x01\n" +
 	"\"ResolveConfigurationDefaultStorage\x12D.yandex.cloud.baremetal.v2.ResolveConfigurationDefaultStorageRequest\x1a).yandex.cloud.baremetal.v2.DefaultStorage\"`\xdaA\x10configuration_id\x82\xd3\xe4\x93\x02G\x12E/baremetal/v2/configurations/{configuration_id}:resolveDefaultStorage\x12\xf4\x01\n" +
 	"$ResolveConfigurationsDefaultStorages\x12F.yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesRequest\x1aG.yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesResponse\";\x82\xd3\xe4\x93\x025\x123/baremetal/v2/configurations:resolveDefaultStoragesBl\n" +
@@ -438,36 +322,30 @@ func file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescGZIP() []
 	return file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDescData
 }
 
-var file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_yandex_cloud_baremetal_v2_configuration_service_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_yandex_cloud_baremetal_v2_configuration_service_proto_goTypes = []any{
-	(*ListServerProductsRequest)(nil),                    // 0: yandex.cloud.baremetal.v2.ListServerProductsRequest
-	(*ListServerProductsResponse)(nil),                   // 1: yandex.cloud.baremetal.v2.ListServerProductsResponse
-	(*ListConfigurationRentalPeriodsRequest)(nil),        // 2: yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsRequest
-	(*ListConfigurationRentalPeriodsResponse)(nil),       // 3: yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsResponse
-	(*ResolveConfigurationDefaultStorageRequest)(nil),    // 4: yandex.cloud.baremetal.v2.ResolveConfigurationDefaultStorageRequest
-	(*ResolveConfigurationsDefaultStoragesRequest)(nil),  // 5: yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesRequest
-	(*ResolveConfigurationsDefaultStoragesResponse)(nil), // 6: yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesResponse
-	(*ServerProduct)(nil),                                // 7: yandex.cloud.baremetal.v2.ServerProduct
-	(*RentalPeriod)(nil),                                 // 8: yandex.cloud.baremetal.v2.RentalPeriod
-	(*DefaultStorage)(nil),                               // 9: yandex.cloud.baremetal.v2.DefaultStorage
+	(*ListConfigurationRentalPeriodsRequest)(nil),        // 0: yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsRequest
+	(*ListConfigurationRentalPeriodsResponse)(nil),       // 1: yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsResponse
+	(*ResolveConfigurationDefaultStorageRequest)(nil),    // 2: yandex.cloud.baremetal.v2.ResolveConfigurationDefaultStorageRequest
+	(*ResolveConfigurationsDefaultStoragesRequest)(nil),  // 3: yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesRequest
+	(*ResolveConfigurationsDefaultStoragesResponse)(nil), // 4: yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesResponse
+	(*RentalPeriod)(nil),                                 // 5: yandex.cloud.baremetal.v2.RentalPeriod
+	(*DefaultStorage)(nil),                               // 6: yandex.cloud.baremetal.v2.DefaultStorage
 }
 var file_yandex_cloud_baremetal_v2_configuration_service_proto_depIdxs = []int32{
-	7, // 0: yandex.cloud.baremetal.v2.ListServerProductsResponse.server_products:type_name -> yandex.cloud.baremetal.v2.ServerProduct
-	8, // 1: yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsResponse.rental_periods:type_name -> yandex.cloud.baremetal.v2.RentalPeriod
-	9, // 2: yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesResponse.default_storages:type_name -> yandex.cloud.baremetal.v2.DefaultStorage
-	0, // 3: yandex.cloud.baremetal.v2.ConfigurationService.ListServerProducts:input_type -> yandex.cloud.baremetal.v2.ListServerProductsRequest
-	2, // 4: yandex.cloud.baremetal.v2.ConfigurationService.ListConfigurationRentalPeriods:input_type -> yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsRequest
-	4, // 5: yandex.cloud.baremetal.v2.ConfigurationService.ResolveConfigurationDefaultStorage:input_type -> yandex.cloud.baremetal.v2.ResolveConfigurationDefaultStorageRequest
-	5, // 6: yandex.cloud.baremetal.v2.ConfigurationService.ResolveConfigurationsDefaultStorages:input_type -> yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesRequest
-	1, // 7: yandex.cloud.baremetal.v2.ConfigurationService.ListServerProducts:output_type -> yandex.cloud.baremetal.v2.ListServerProductsResponse
-	3, // 8: yandex.cloud.baremetal.v2.ConfigurationService.ListConfigurationRentalPeriods:output_type -> yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsResponse
-	9, // 9: yandex.cloud.baremetal.v2.ConfigurationService.ResolveConfigurationDefaultStorage:output_type -> yandex.cloud.baremetal.v2.DefaultStorage
-	6, // 10: yandex.cloud.baremetal.v2.ConfigurationService.ResolveConfigurationsDefaultStorages:output_type -> yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesResponse
-	7, // [7:11] is the sub-list for method output_type
-	3, // [3:7] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	5, // 0: yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsResponse.rental_periods:type_name -> yandex.cloud.baremetal.v2.RentalPeriod
+	6, // 1: yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesResponse.default_storages:type_name -> yandex.cloud.baremetal.v2.DefaultStorage
+	0, // 2: yandex.cloud.baremetal.v2.ConfigurationService.ListConfigurationRentalPeriods:input_type -> yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsRequest
+	2, // 3: yandex.cloud.baremetal.v2.ConfigurationService.ResolveConfigurationDefaultStorage:input_type -> yandex.cloud.baremetal.v2.ResolveConfigurationDefaultStorageRequest
+	3, // 4: yandex.cloud.baremetal.v2.ConfigurationService.ResolveConfigurationsDefaultStorages:input_type -> yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesRequest
+	1, // 5: yandex.cloud.baremetal.v2.ConfigurationService.ListConfigurationRentalPeriods:output_type -> yandex.cloud.baremetal.v2.ListConfigurationRentalPeriodsResponse
+	6, // 6: yandex.cloud.baremetal.v2.ConfigurationService.ResolveConfigurationDefaultStorage:output_type -> yandex.cloud.baremetal.v2.DefaultStorage
+	4, // 7: yandex.cloud.baremetal.v2.ConfigurationService.ResolveConfigurationsDefaultStorages:output_type -> yandex.cloud.baremetal.v2.ResolveConfigurationsDefaultStoragesResponse
+	5, // [5:8] is the sub-list for method output_type
+	2, // [2:5] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_yandex_cloud_baremetal_v2_configuration_service_proto_init() }
@@ -477,14 +355,13 @@ func file_yandex_cloud_baremetal_v2_configuration_service_proto_init() {
 	}
 	file_yandex_cloud_baremetal_v2_configuration_proto_init()
 	file_yandex_cloud_baremetal_v2_rental_period_proto_init()
-	file_yandex_cloud_baremetal_v2_server_product_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDesc), len(file_yandex_cloud_baremetal_v2_configuration_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

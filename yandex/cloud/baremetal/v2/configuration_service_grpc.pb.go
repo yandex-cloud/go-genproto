@@ -19,7 +19,6 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ConfigurationService_ListServerProducts_FullMethodName                   = "/yandex.cloud.baremetal.v2.ConfigurationService/ListServerProducts"
 	ConfigurationService_ListConfigurationRentalPeriods_FullMethodName       = "/yandex.cloud.baremetal.v2.ConfigurationService/ListConfigurationRentalPeriods"
 	ConfigurationService_ResolveConfigurationDefaultStorage_FullMethodName   = "/yandex.cloud.baremetal.v2.ConfigurationService/ResolveConfigurationDefaultStorage"
 	ConfigurationService_ResolveConfigurationsDefaultStorages_FullMethodName = "/yandex.cloud.baremetal.v2.ConfigurationService/ResolveConfigurationsDefaultStorages"
@@ -31,9 +30,6 @@ const (
 //
 // A set of methods to retrieve information about Configuration resources.
 type ConfigurationServiceClient interface {
-	// Lists products available for custom server orders.
-	// (-- api-linter: yc::1702::method-no-resource=disabled --)
-	ListServerProducts(ctx context.Context, in *ListServerProductsRequest, opts ...grpc.CallOption) (*ListServerProductsResponse, error)
 	// Retrieves the list of RentalPeriods for the specified Configuration resource.
 	// (-- api-linter: yc::1702::method-no-resource=disabled --)
 	ListConfigurationRentalPeriods(ctx context.Context, in *ListConfigurationRentalPeriodsRequest, opts ...grpc.CallOption) (*ListConfigurationRentalPeriodsResponse, error)
@@ -55,16 +51,6 @@ type configurationServiceClient struct {
 
 func NewConfigurationServiceClient(cc grpc.ClientConnInterface) ConfigurationServiceClient {
 	return &configurationServiceClient{cc}
-}
-
-func (c *configurationServiceClient) ListServerProducts(ctx context.Context, in *ListServerProductsRequest, opts ...grpc.CallOption) (*ListServerProductsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListServerProductsResponse)
-	err := c.cc.Invoke(ctx, ConfigurationService_ListServerProducts_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *configurationServiceClient) ListConfigurationRentalPeriods(ctx context.Context, in *ListConfigurationRentalPeriodsRequest, opts ...grpc.CallOption) (*ListConfigurationRentalPeriodsResponse, error) {
@@ -103,9 +89,6 @@ func (c *configurationServiceClient) ResolveConfigurationsDefaultStorages(ctx co
 //
 // A set of methods to retrieve information about Configuration resources.
 type ConfigurationServiceServer interface {
-	// Lists products available for custom server orders.
-	// (-- api-linter: yc::1702::method-no-resource=disabled --)
-	ListServerProducts(context.Context, *ListServerProductsRequest) (*ListServerProductsResponse, error)
 	// Retrieves the list of RentalPeriods for the specified Configuration resource.
 	// (-- api-linter: yc::1702::method-no-resource=disabled --)
 	ListConfigurationRentalPeriods(context.Context, *ListConfigurationRentalPeriodsRequest) (*ListConfigurationRentalPeriodsResponse, error)
@@ -128,9 +111,6 @@ type ConfigurationServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedConfigurationServiceServer struct{}
 
-func (UnimplementedConfigurationServiceServer) ListServerProducts(context.Context, *ListServerProductsRequest) (*ListServerProductsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListServerProducts not implemented")
-}
 func (UnimplementedConfigurationServiceServer) ListConfigurationRentalPeriods(context.Context, *ListConfigurationRentalPeriodsRequest) (*ListConfigurationRentalPeriodsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListConfigurationRentalPeriods not implemented")
 }
@@ -158,24 +138,6 @@ func RegisterConfigurationServiceServer(s grpc.ServiceRegistrar, srv Configurati
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&ConfigurationService_ServiceDesc, srv)
-}
-
-func _ConfigurationService_ListServerProducts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListServerProductsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ConfigurationServiceServer).ListServerProducts(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ConfigurationService_ListServerProducts_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ConfigurationServiceServer).ListServerProducts(ctx, req.(*ListServerProductsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _ConfigurationService_ListConfigurationRentalPeriods_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -239,10 +201,6 @@ var ConfigurationService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "yandex.cloud.baremetal.v2.ConfigurationService",
 	HandlerType: (*ConfigurationServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "ListServerProducts",
-			Handler:    _ConfigurationService_ListServerProducts_Handler,
-		},
 		{
 			MethodName: "ListConfigurationRentalPeriods",
 			Handler:    _ConfigurationService_ListConfigurationRentalPeriods_Handler,

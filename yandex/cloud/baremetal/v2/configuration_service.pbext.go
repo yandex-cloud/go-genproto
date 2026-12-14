@@ -2,22 +2,6 @@
 
 package baremetal
 
-func (m *ListServerProductsRequest) SetPageSize(v int64) {
-	m.PageSize = v
-}
-
-func (m *ListServerProductsRequest) SetPageToken(v string) {
-	m.PageToken = v
-}
-
-func (m *ListServerProductsResponse) SetServerProducts(v []*ServerProduct) {
-	m.ServerProducts = v
-}
-
-func (m *ListServerProductsResponse) SetNextPageToken(v string) {
-	m.NextPageToken = v
-}
-
 func (m *ListConfigurationRentalPeriodsRequest) SetConfigurationId(v string) {
 	m.ConfigurationId = v
 }

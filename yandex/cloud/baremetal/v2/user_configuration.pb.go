@@ -484,7 +484,7 @@ type UserConfiguration struct {
 	// Type of server determined by the selected configuration. Ignored on input.
 	ServerType ServerType `protobuf:"varint,14,opt,name=server_type,json=serverType,proto3,enum=yandex.cloud.baremetal.v2.ServerType" json:"server_type,omitempty"`
 	// ID of the product selected for the server order.
-	// To get available product IDs, use [ConfigurationService.ListServerProducts].
+	// Use the key of a configuration label of type `server_product`.
 	// Leave empty to order a general-purpose server.
 	ServerProductId string `protobuf:"bytes,17,opt,name=server_product_id,json=serverProductId,proto3" json:"server_product_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
