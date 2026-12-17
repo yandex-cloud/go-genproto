@@ -51,6 +51,10 @@ func (m *CreateApplicationRequest) SetLabels(v map[string]string) {
 	m.Labels = v
 }
 
+func (m *CreateApplicationRequest) SetDisplayName(v string) {
+	m.DisplayName = v
+}
+
 func (m *CreateApplicationMetadata) SetApplicationId(v string) {
 	m.ApplicationId = v
 }
@@ -73,6 +77,10 @@ func (m *UpdateApplicationRequest) SetDescription(v string) {
 
 func (m *UpdateApplicationRequest) SetLabels(v map[string]string) {
 	m.Labels = v
+}
+
+func (m *UpdateApplicationRequest) SetDisplayName(v string) {
+	m.DisplayName = v
 }
 
 func (m *UpdateApplicationMetadata) SetApplicationId(v string) {

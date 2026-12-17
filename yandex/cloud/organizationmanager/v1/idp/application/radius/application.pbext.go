@@ -37,3 +37,7 @@ func (m *Application) SetCreatedAt(v *timestamppb.Timestamp) {
 func (m *Application) SetUpdatedAt(v *timestamppb.Timestamp) {
 	m.UpdatedAt = v
 }
+
+func (m *Application) SetDisplayName(v string) {
+	m.DisplayName = v
+}

@@ -105,7 +105,9 @@ type Application struct {
 	// Creation timestamp.
 	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	// Modification timestamp.
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	// Convenient name of the application.
+	DisplayName   string `protobuf:"bytes,9,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -196,11 +198,18 @@ func (x *Application) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Application) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
 var File_yandex_cloud_organizationmanager_v1_idp_application_radius_application_proto protoreflect.FileDescriptor
 
 const file_yandex_cloud_organizationmanager_v1_idp_application_radius_application_proto_rawDesc = "" +
 	"\n" +
-	"Lyandex/cloud/organizationmanager/v1/idp/application/radius/application.proto\x12:yandex.cloud.organizationmanager.v1.idp.application.radius\x1a\x1fgoogle/protobuf/timestamp.proto\"\xdb\x04\n" +
+	"Lyandex/cloud/organizationmanager/v1/idp/application/radius/application.proto\x12:yandex.cloud.organizationmanager.v1.idp.application.radius\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfe\x04\n" +
 	"\vApplication\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12'\n" +
 	"\x0forganization_id\x18\x02 \x01(\tR\x0eorganizationId\x12\x12\n" +
@@ -211,7 +220,8 @@ const file_yandex_cloud_organizationmanager_v1_idp_application_radius_applicatio
 	"\n" +
 	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x1a9\n" +
+	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12!\n" +
+	"\fdisplay_name\x18\t \x01(\tR\vdisplayName\x1a9\n" +
 	"\vLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"W\n" +
