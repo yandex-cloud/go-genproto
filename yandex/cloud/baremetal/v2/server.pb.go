@@ -544,6 +544,8 @@ type NetworkInterface struct {
 	NetworkInterfaceId string `protobuf:"bytes,1,opt,name=network_interface_id,json=networkInterfaceId,proto3" json:"network_interface_id,omitempty"`
 	// MAC address that is assigned to the network interface.
 	MacAddress string `protobuf:"bytes,2,opt,name=mac_address,json=macAddress,proto3" json:"mac_address,omitempty"`
+	// MAC addresses of the physical ports in the link aggregation group (LAG).
+	LagMacAddresses []string `protobuf:"bytes,3,rep,name=lag_mac_addresses,json=lagMacAddresses,proto3" json:"lag_mac_addresses,omitempty"`
 	// Type of the network interface.
 	//
 	// One of elements is required.
@@ -607,6 +609,13 @@ func (x *NetworkInterface) GetMacAddress() string {
 		return x.MacAddress
 	}
 	return ""
+}
+
+func (x *NetworkInterface) GetLagMacAddresses() []string {
+	if x != nil {
+		return x.LagMacAddresses
+	}
+	return nil
 }
 
 func (x *NetworkInterface) GetInterface() isNetworkInterface_Interface {
@@ -1307,15 +1316,16 @@ const file_yandex_cloud_baremetal_v2_server_proto_rawDesc = "" +
 	"\n" +
 	"AUTO_RENEW\x10\x01\x12\x0f\n" +
 	"\vNON_RENEWAL\x10\x02B\x15\n" +
-	"\rconfiguration\x12\x04\xc0\xc11\x01J\x04\b\x10\x10\x11\"\xa3\x03\n" +
+	"\rconfiguration\x12\x04\xc0\xc11\x01J\x04\b\x10\x10\x11\"\xd4\x03\n" +
 	"\x10NetworkInterface\x125\n" +
 	"\x14network_interface_id\x18\x01 \x01(\tB\x03\xe0A\x01R\x12networkInterfaceId\x12$\n" +
 	"\vmac_address\x18\x02 \x01(\tB\x03\xe0A\x03R\n" +
-	"macAddress\x12a\n" +
+	"macAddress\x12/\n" +
+	"\x11lag_mac_addresses\x18\x03 \x03(\tB\x03\xe0A\x03R\x0flagMacAddresses\x12a\n" +
 	"\x11private_interface\x18\x05 \x01(\v22.yandex.cloud.baremetal.v2.PrivateNetworkInterfaceH\x00R\x10privateInterface\x12^\n" +
 	"\x10public_interface\x18\x06 \x01(\v21.yandex.cloud.baremetal.v2.PublicNetworkInterfaceH\x00R\x0fpublicInterface\x12P\n" +
 	"\"configuration_network_interface_id\x18\v \x01(\tB\x03\xe0A\x01R\x1fconfigurationNetworkInterfaceIdB\x11\n" +
-	"\tinterface\x12\x04\xc0\xc11\x01J\x04\b\x03\x10\x05J\x04\b\a\x10\v\"\xef\x01\n" +
+	"\tinterface\x12\x04\xc0\xc11\x01J\x04\b\x04\x10\x05J\x04\b\a\x10\v\"\xef\x01\n" +
 	"\x17PrivateNetworkInterface\x12-\n" +
 	"\x10native_subnet_id\x18\x01 \x01(\tB\x03\xe0A\x02R\x0enativeSubnetId\x12\"\n" +
 	"\n" +

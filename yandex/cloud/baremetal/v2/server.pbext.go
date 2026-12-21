@@ -110,6 +110,10 @@ func (m *NetworkInterface) SetMacAddress(v string) {
 	m.MacAddress = v
 }
 
+func (m *NetworkInterface) SetLagMacAddresses(v []string) {
+	m.LagMacAddresses = v
+}
+
 func (m *NetworkInterface) SetPrivateInterface(v *PrivateNetworkInterface) {
 	m.Interface = &NetworkInterface_PrivateInterface{
 		PrivateInterface: v,
