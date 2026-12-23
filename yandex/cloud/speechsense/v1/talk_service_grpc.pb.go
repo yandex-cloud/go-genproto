@@ -36,8 +36,10 @@ type TalkServiceClient interface {
 	// second - audio metadata, others should contain audio bytes in chunks
 	UploadAsStream(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[StreamTalkRequest, UploadTalkResponse], error)
 	// rpc for uploading talk document as single message
+	// This method is available only via gRPC. REST is not supported.
 	Upload(ctx context.Context, in *UploadTalkRequest, opts ...grpc.CallOption) (*UploadTalkResponse, error)
 	// rpc for uploading text talk document
+	// This method is available only via gRPC. REST is not supported.
 	UploadText(ctx context.Context, in *UploadTextRequest, opts ...grpc.CallOption) (*UploadTextResponse, error)
 	// rpc for streaming document that contains combined talks. First message should contain Talk related metadata,
 	// second - audio metadata, others should contain audio bytes in chunks
@@ -130,8 +132,10 @@ type TalkServiceServer interface {
 	// second - audio metadata, others should contain audio bytes in chunks
 	UploadAsStream(grpc.ClientStreamingServer[StreamTalkRequest, UploadTalkResponse]) error
 	// rpc for uploading talk document as single message
+	// This method is available only via gRPC. REST is not supported.
 	Upload(context.Context, *UploadTalkRequest) (*UploadTalkResponse, error)
 	// rpc for uploading text talk document
+	// This method is available only via gRPC. REST is not supported.
 	UploadText(context.Context, *UploadTextRequest) (*UploadTextResponse, error)
 	// rpc for streaming document that contains combined talks. First message should contain Talk related metadata,
 	// second - audio metadata, others should contain audio bytes in chunks
